@@ -473,6 +473,7 @@
   .warnline{font-size:11.5px;color:#B45309;background:#FEF3E2;border-radius:9px;padding:8px 10px;margin-top:2px;line-height:1.45;}
 
   /* ── 시연 시계 「하루 빨리 보기」 (폰 화면 밖) ── */
+  .sim[hidden]{display:none;}
   .sim{max-width:820px;margin:0 auto 26px;background:#fff;border-radius:14px;padding:14px 18px;display:flex;flex-direction:column;gap:10px;}
   .sim-top{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;}
   .sim-lab{font-size:13px;font-weight:700;color:#2563EB;}
@@ -556,7 +557,8 @@
     <span>아래 폰 화면은 눌러 볼 수 있는 시연 화면이에요 (실제 앱은 안드로이드용으로 준비 중). 버튼과 폰 아래쪽 탭(일정·알림·알림 설정)을 눌러 보세요.</span>
   </p>
 
-  <section class="sim" aria-label="하루 빨리 보기">
+  <!-- 발표 시연용: 주소 뒤에 ?demo 를 붙여 열 때만 보인다 -->
+  <section class="sim" aria-label="하루 빨리 보기" hidden>
     <div class="sim-top">
       <span class="sim-lab">하루 빨리 보기</span>
       <select class="sim-day" id="sim-day" aria-label="날짜"></select>
@@ -591,7 +593,7 @@
   <footer>
     <button type="button" class="wipe" id="wipe-records">기록 모두 지우기</button><br>
     서강대 스타트업 연계전공 수업 과제
-    <p class="updated">마지막으로 고친 날 2026-11-25</p>
+    <p class="updated">마지막으로 고친 날 2026-12-02</p>
   </footer>
 
 </div>
@@ -2271,6 +2273,7 @@
   // ── 「하루 빨리 보기」: 고른 날의 알림을 시연 시계로 차례로 띄운다. 알림은 홈 화면 폰에 뜬다 ──
   //    고를 수 있는 날: 이번 주 수요일(길 막히는 날 예시), 직접 등록한 일정이 있는 앞으로 14일
   var sim=(function(){
+    if(/[?&]demo(=|&|$)/.test(location.search)) document.querySelector('.sim').hidden=false;   // 평소에는 숨김
     var START=410, MIN=390, MAX=1380;            // 06:50 · 06:30 · 23:00 (하루의 몇 분째, 날마다 바뀐다)
     var t=START, active=false, playing=false, speed=2, timer=null, last=0;
     var extra=[], waitRing=null, resumeAfter=false, ringEv=null;
