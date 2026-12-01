@@ -313,7 +313,7 @@
   }
   .nrow.now{border-color:#2563EB;}
   .nrow.dim{background:#F8F9FB;}
-  .nt{font-size:11.5px;font-weight:700;color:#4B5563;width:34px;flex-shrink:0;margin-top:2px;}
+  .nt{font-size:17px;font-weight:700;color:#4B5563;width:48px;flex-shrink:0;margin-top:0;line-height:1.2;}
   .bdg{
     flex-shrink:0;font-size:9.5px;font-weight:700;border-radius:100px;
     padding:3px 7px;margin-top:1px;
@@ -325,6 +325,7 @@
   .bdg.nxt{background:#E2E5EA;color:#4B5563;}
   .bdg.adj{background:#FDE7C7;color:#9A4A00;}
   .nrow .grow{flex-grow:1;min-width:0;}
+  .nrow .grow .bdg{display:inline-block;margin:0 0 3px;}
   .nrow .n1{font-size:12.8px;font-weight:700;line-height:1.35;}
   .nrow .n2{font-size:11.2px;color:#8B93A0;margin-top:2px;line-height:1.4;}
   .nrow .n3{font-size:11.2px;font-weight:700;color:#2563EB;margin-top:2px;}
@@ -1702,7 +1703,16 @@
       e.className='dsec'; bb.textContent=nm.length>1?nm:nm+'요일'; sp.textContent=full(sel);
       e.appendChild(bb); e.appendChild(sp); v.appendChild(e);
       if(!rows.length){ var p=document.createElement('p'); p.className='small'; p.textContent='일정이 없어 알림도 없어요.'; v.appendChild(p); }
-      rows.forEach(function(x){ x.classList.remove('dim','now'); v.appendChild(x); });
+      rows.forEach(function(x){
+        x.classList.remove('dim','now');
+        // 종류와 오는 방식을 함께, 제목 바로 위에
+        var bd=x.querySelector('.bdg'), gr=x.querySelector('.grow');
+        if(bd&&gr){
+          bd.textContent=x.dataset.kind+' · '+(x.dataset.kc==='wake'?'알람 (끌 때까지 울려요)':'팝업 알림');
+          gr.insertBefore(bd,gr.firstChild);
+        }
+        v.appendChild(x);
+      });
     }
     return {add:add,full:full,md:md,ymd:ymd,iso:function(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); },today:today,mon:mon,
       inTerm:function(d){ return d>=new Date(2026,8,1)&&d<=TERM_END; },fillAlerts:fillAlerts,stage:stage,dayEls:dayEls,deps:deps,trips:trips,ownEvents:ownEvents,
