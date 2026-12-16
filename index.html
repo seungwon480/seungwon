@@ -598,6 +598,7 @@
   @media (max-width:860px){
     .one body{overflow:auto;}
     .one .one-stage{flex-direction:column;gap:18px;padding:12px;}
+    .device{order:-1;}
     .one-side{width:100%;max-width:400px;}
   }
 
@@ -1644,8 +1645,10 @@
     document.querySelectorAll('#v-new').forEach(function(n){ n.content.querySelectorAll('[data-field="place"] .on').forEach(function(x){ x.classList.remove('on'); }); });   // 장소도 비워 둔 채 시작한다
     document.getElementById('v-new').content.querySelectorAll('p,div').forEach(function(n){ if(!n.children.length&&/새로 고쳐도 남아요/.test(n.textContent)) n.textContent='저장하면 일정 화면의 시간표에 들어가요.'; });
   }
-  // 2026-12-15 에 이 사이트의 길찾기로 받아 둔 결과 (토요일 10시 홍대입구역). 시연 중 길찾기가 안 될 때만 쓴다
-  var SAVED_ROUTE={min:36,rides:[{line:'2호선',from:'신림역',to:'홍대입구역',at:12,dur:21,tt:true,nx:'신대방역'}]};
+  // 2026-12-17 에 이 사이트의 길찾기로 받아 둔 결과 (집을 신림역으로 골랐을 때). 시연 중 길찾기가 안 될 때만 쓰고, 그렇게 적는다
+  var DEMO_PIN={home:{name:'신림역 2호선',addr:'서울 관악구 남부순환로 지하 1614',x:126.9297453749671,y:37.484267135140364},school:{name:'서강대학교',addr:'서울 마포구 백범로 35',x:126.94010194985516,y:37.55110656067633}};
+  var SAVED_SCHOOL={540:{min:41,rides:[{line:'2호선',from:'신림역',to:'신촌역',at:5,dur:24,tt:true,nx:'신대방역'}]},780:{min:39,rides:[{line:'2호선',from:'신림역',to:'신촌역',at:5,dur:23,tt:true,nx:'신대방역'}]}};
+  var SAVED_ROUTE={min:29,rides:[{line:'2호선',from:'신림역',to:'홍대입구역',at:5,dur:21,tt:true,nx:'신대방역'}]};   // 토요일 10시 홍대입구역
   function within(p,ms){ return Promise.race([p,new Promise(function(r){ setTimeout(function(){ r(null); },ms); })]); }
   var CLICKABLE='[data-one],[data-go],[data-back],[data-tab],[data-toast],[data-shade],[data-ring],[data-modal],[data-close],[data-skip],[data-fix],[data-home],[data-ai],[data-save-event],[data-save-imp],[data-place-search],[data-place-pick],[data-day],[data-week],.tg,.seg,.sb';
 
@@ -1999,8 +2002,8 @@
   function askPlaces(q,box,fresh,mark,fail){
     function say(t){ box.textContent=''; var p=document.createElement('p'); p.className='small'; p.textContent=t; box.appendChild(p); }
     say('찾는 중…');
-    fetch('/api/place',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q:q})})
-      .then(function(r){ return r.json(); }).catch(function(){ return {ok:false}; })
+    within(fetch('/api/place',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q:q})})
+      .then(function(r){ return r.json(); }).catch(function(){ return {ok:false}; }),ONE?5000:10000)
       .then(function(d){
         if(!fresh()) return;
         if(!d||!d.ok||!Array.isArray(d.results)){ fail(say,false); return; }
@@ -2052,19 +2055,23 @@
     return found;
   }
   function askRoute(b){
-    var h=one&&one.home(); if(h){ b.hx=h.x; b.hy=h.y; }
-    return fetch('/api/route',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)})
+    var h=one&&one.home(); if(h&&!b.hx){ b.hx=h.x; b.hy=h.y; }
+    var key=ONE&&b.x?[b.x,b.y,b.hx,b.hy,b.by,b.dow].join():'';
+    if(key&&askRoute[key]) return askRoute[key];
+    var p=fetch('/api/route',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)})
       .then(function(r){ return r.json(); }).catch(function(){ return null; });
+    if(key){ askRoute[key]=p; p.then(function(r){ if(!r||!r.ok) delete askRoute[key]; }); }   // 실패한 것은 다시 묻는다
+    return p;
   }
   // 저장한 뒤 예시 집(신림동, 시연에서는 고른 집)에서 가는 실제 대중교통 경로를 한 번 묻는다. 못 찾으면 예시 이동 시간을 그대로 쓴다
   function findRoute(phone,at,d){
     if(!d.place||d.place==='집'||d.place==='학교') return;
     var ask=askRoute({q:d.place,x:+d.px||0,y:+d.py||0,by:toM(d.start)-10,dow:new Date(+d.date.slice(0,4),+d.date.slice(5,7)-1,+d.date.slice(8,10)).getDay()});
     if(one) one.routing(true);
-    (ONE?within(ask,9000):ask)
+    (ONE?within(ask,6000):ask)
       .then(function(r){
         var rt=r&&r.ok?cleanRoute(r):null, kept=false;
-        if(!rt&&one&&!one.home()&&/홍대입구/.test(d.place)&&d.start==='10:00'){ rt=cleanRoute(SAVED_ROUTE); kept=true; }
+        if(!rt&&one&&one.near('home')&&/홍대입구/.test(d.place)&&d.start==='10:00'){ rt=cleanRoute(SAVED_ROUTE); kept=true; }
         if(one) setTimeout(function(){ one.routing(false); },0);
         if(!rt){ if(one) toast(phone,'길을 찾지 못해 이동 시간을 45분으로 어림했어요'); return; }
         var list=loadEvents(), hit=list.filter(function(x){ return x.at===at; })[0];
@@ -2834,8 +2841,8 @@
   if(ONE) one=(function(){
     var P=sim.phone(), set=false, saved=false, routing=false, asked=0, moving=false, topId='home', cur=null, shown=0, drawn='';
     var PERM=[['알림을 보내도록',['허용','허용 안함']],['캘린더에 액세스하도록',['허용','허용 안함']],['이 기기의 위치 정보에 액세스하도록',['앱 사용 중에만 허용','이번만 허용','허용 안함']]];
-    // 검색해서 고른 집과 학교. 이 화면에만 두고 저장하지 않는다 (x 가 0 이면 예시)
-    var PIN={home:{k:'집',ph:'집 주소나 가까운 역',ex:'관악구 신림동'},school:{k:'학교',ph:'학교 이름',ex:'서초구 서초동'}}, pins={}, commute=null;
+    // 검색해서 고른 집과 학교. 이 화면에만 두고 저장하지 않는다
+    var PIN={home:{k:'집',ph:'집 주소나 가까운 역'},school:{k:'학교',ph:'학교 이름'}}, pins={}, commute=null;
     function $(id){ return document.getElementById(id); }
     function txt(id,v){ var e=$(id); if(e.textContent!==v) e.textContent=v; }
     function go(id){ goTab(P,id); }
@@ -2868,14 +2875,14 @@
       P.querySelector('[data-one="pinned"]').hidden=!(pins.home&&pins.school);
     }
     function findPin(c){
-      var q=c.querySelector('input').value.trim(), box=c.querySelector('[data-pin-list]'), o=PIN[c.dataset.pin];
+      var q=c.querySelector('input').value.trim(), box=c.querySelector('[data-pin-list]'), ex=DEMO_PIN[c.dataset.pin];
       if(q.length<2){ toast(P,'두 글자 이상 적어 주세요'); return; }
       var no=c._pq=(c._pq||0)+1;
       askPlaces(q,box,function(){ return no===c._pq&&box.isConnected; },function(b){ b.setAttribute('data-one','pinpick'); },function(){
         // 검색이 안 되면 예시로 이어 갈 수 있게
         box.textContent='';
         var p=document.createElement('p'); p.className='small'; p.textContent='지금은 검색이 안 돼요. 예시로 이어 갈 수 있어요.'; box.appendChild(p);
-        box.appendChild(placeItem({name:o.ex,address:'예시'},function(b){ b.setAttribute('data-one','pinpick'); }));
+        box.appendChild(placeItem({name:ex.name,address:ex.addr,x:ex.x,y:ex.y},function(b){ b.setAttribute('data-one','pinpick'); }));
       });
     }
     function pickPin(el){
@@ -2890,6 +2897,19 @@
         if(r.querySelector('.k').textContent!==PIN[id].k) return;
         r.querySelector('.v').textContent=pins[id].name; r.querySelector('[data-addr]').dataset.addr=pins[id].name;
       });
+    }
+    // 고른 곳이 받아 둔 길의 집·학교와 같은 자리인가 (50m 안)
+    function near(id){ var p=pins[id], e=DEMO_PIN[id]; return !!p&&Math.hypot((p.x-e.x)*88000,(p.y-e.y)*111000)<50; }
+    function savedSchool(){ return near('home')&&near('school')?SAVED_SCHOOL:null; }
+    // 고르지 않고 건너뛰면 신림역과 서강대학교로 채운다
+    function fillPins(){ ['home','school'].forEach(function(id){ if(!pins[id]){ pins[id]=DEMO_PIN[id]; commute=null; label(id); } }); }
+    // 설정을 건너뛸 때: 받아 둔 길이 있으면 바로, 없으면 찾는 대로
+    function skipSetup(){
+      if(set) return;
+      fillPins(); set=true;
+      if(savedSchool()) cal.setSchool(SAVED_SCHOOL);
+      else askCommute().then(function(r){ if(r){ cal.setSchool(r); sim.refreshDays(); } });
+      sim.refreshDays();
     }
     // 고른 집에서 학교까지 실제 길을 미리 찾는다 (평일 09:00 수업과 13:00 수업)
     function askCommute(){
@@ -2919,17 +2939,18 @@
     }
     function finish(el){
       el.disabled=true; el.textContent='학교 가는 길을 찾는 중…';
-      within(askCommute(),9000).then(function(r){
+      within(askCommute(),6000).then(function(r){
         if(topId!=='on3') return;
+        var kept=!r&&savedSchool(); r=r||kept;
         if(r) cal.setSchool(r);
         set=true; go('schedule'); sim.refreshDays();
-        toast(P,r?'학교 가는 길을 찾았어요 · 이동 '+r[540].min+'분 · 홈 화면에 위젯도 넣었어요':'학교 길은 예시 시간(43분)으로 넣었어요 · 홈 화면에 위젯도 넣었어요');
+        toast(P,r?(kept?'저장해 둔 학교 길로 계산했어요 · 이동 ':'학교 가는 길을 찾았어요 · 이동 ')+r[540].min+'분 · 홈 화면에 위젯도 넣었어요':'학교 길은 예시 시간(43분)으로 넣었어요 · 홈 화면에 위젯도 넣었어요');
       });
     }
 
     // 약속을 안 넣고 건너뛰었을 때 예시 약속을 넣어 준다
     function ensure(){
-      set=true;
+      skipSetup();
       if(!saved) saved=commit(P,{title:'조별 과제',date:sat(),start:'10:00',end:'12:00',repeat:'한 번',place:'홍대입구역',memo:''});
     }
     // 고른 알림 시각으로 바로 이동한다. 날이 바뀌면 날짜를 잠깐 보여 준다
@@ -2958,9 +2979,9 @@
       if(moving||routing) return;
       audio.unlock();
       if(n===1){ location.reload(); return; }
-      if(n<5){ if(!set&&!saved) go('on'+(n-1)); return; }   // 설정을 마친 뒤에는 [처음부터]로 돌아간다
+      if(n<5){ if(!set&&!saved){ if(n===4){ fillPins(); askCommute(); } go('on'+(n-1)); } return; }   // 설정을 마친 뒤에는 [처음부터]로 돌아간다
       if(topId==='ring') P.querySelector('.ring-off').click();
-      if(n===5){ set=true; go('schedule'); return; }
+      if(n===5){ skipSetup(); go('schedule'); return; }
       ensure(); go('home');
     }
     function ui(){
@@ -3007,8 +3028,15 @@
       if(ev){ e.preventDefault(); jumpTo(ev); }
     });
     addEventListener('resize',fit); fit();
+    // 첫 길찾기는 몇 초 걸려서, 열 때 대본에 있는 길 세 개를 미리 물어 둔다 (토요일 약속, 09:00 수업, 13:00 수업)
+    (function(h,s){
+      [[126.923778562273,37.5568707448873,590,6],[s.x,s.y,530,2],[s.x,s.y,770,2]].reduce(function(p,a){
+        return p.then(function(){ return askRoute({x:a[0],y:a[1],by:a[2],dow:a[3],hx:h.x,hy:h.y}); });
+      },Promise.resolve());
+    })(DEMO_PIN.home,DEMO_PIN.school);
 
     return {
+      near:near,
       home:function(){ return pins.home&&pins.home.x?pins.home:null; },
       routing:function(v){ routing=v; if(v) saved=true; ui(); },
       saved:function(){ saved=true; cur=null; shown=0; ui(); },
