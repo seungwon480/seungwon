@@ -506,6 +506,94 @@
   }
   .toast.show{opacity:1;transform:translate(-50%,0);}
 
+  /* ── 발표 시연: 핸드폰 한 대 (주소 뒤 ?demo) ── */
+  .one-stage{display:none;}
+  .one body{padding:0;background:#E6EAF1;overflow:hidden;}
+  .one .wrap{display:none;}
+  .one .one-stage{display:flex;align-items:center;justify-content:center;gap:64px;min-height:100vh;padding:14px 32px;}
+  .device{position:relative;flex-shrink:0;width:384px;height:784px;background:#0B0F17;border-radius:54px;padding:12px;box-shadow:0 24px 60px rgba(17,24,39,.28);}
+  .device .phone{width:360px;max-width:none;height:760px;border-radius:42px;box-shadow:none;padding:34px 0 20px;background:linear-gradient(var(--chrome) 50%,#fff 50%);}
+  .device .phone[data-top="home"]{background:linear-gradient(170deg,#B9CDF5 0%,#E3D4EF 55%,#F7E0CE 100%);}
+  .device .phone[data-top="ring"]{background:#111827;}
+  .device .view{background:var(--chrome);}
+  .device .view.home,.device .view.ring{background:none;}
+  .device .home-pill{display:none;}
+  @keyframes hu-drop{from{transform:translateY(-14px);}to{transform:none;}}   /* 화면이 느려도 알림이 흐리게 멈추지 않게 */
+  .device .hu{top:42px;background:#fff;animation-name:hu-drop;padding:14px 16px;border-radius:22px;box-shadow:0 10px 28px rgba(17,24,39,.28);}
+  .device .hu b{font-size:17px;}
+  .device .hu p{font-size:14px;color:#374151;margin-top:3px;}
+  .device .hu .push-h{font-size:12px;}
+  .device .ring-btns{margin-top:30px;}
+  .dv-bar{position:absolute;z-index:9;left:12px;right:12px;top:12px;height:34px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;color:#111827;pointer-events:none;}
+  .dv-bar svg{display:block;}
+  .dv-bar span+span{display:flex;gap:5px;align-items:center;}
+  .device[data-dark] .dv-bar{color:#fff;}
+  .dv-nav{position:absolute;z-index:9;left:50%;bottom:12px;transform:translateX(-50%);width:200px;height:24px;border:none;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+  .dv-nav i{display:block;width:120px;height:5px;border-radius:5px;background:#111827;opacity:.75;}
+  .device[data-dark] .dv-nav i{background:#fff;}
+  .dv-fade{position:absolute;z-index:8;inset:12px;border-radius:42px;background:#0F172A;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;opacity:0;pointer-events:none;transition:opacity .35s;}
+  .dv-fade.show{opacity:1;}
+  .dv-fade b{font-size:30px;font-weight:800;}
+  .dv-fade span{font-size:16px;color:#C5D8FD;}
+  .hc{text-align:center;color:#111827;padding:26px 0 22px;}
+  .hc b{display:block;font-size:54px;font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+  .hc span{display:block;font-size:14px;font-weight:600;margin-top:8px;}
+  .one .app[data-one]{cursor:pointer;}
+  .one .app[data-one] i{box-shadow:0 0 0 3px rgba(255,255,255,.85),0 6px 16px rgba(37,99,235,.4);}
+
+  .one-side{width:400px;flex-shrink:0;}
+  .one-side h2{font-size:26px;font-weight:800;color:#111827;letter-spacing:-.02em;margin-bottom:16px;}
+  .one-steps{list-style:none;display:flex;flex-direction:column;gap:6px;}
+  .one-steps button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:none;background:none;font-family:inherit;font-size:19px;font-weight:600;color:#5B6472;padding:9px 12px;border-radius:12px;cursor:pointer;}
+  .one-steps button i{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:#D3DAE6;color:#4B5563;font-style:normal;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  .one-steps .done{color:#374151;}
+  .one-steps .done i{background:#BFD3FF;color:#1E40AF;}
+  .one-steps .on{background:#fff;color:#111827;font-weight:800;}
+  .one-steps .on i{background:#2563EB;color:#fff;}
+  .one-clock{margin:18px 0 12px;background:#fff;border-radius:16px;padding:14px 18px;}
+  .one-clock span{display:block;font-size:14px;font-weight:600;color:#4B5563;}
+  .one-clock b{font-size:40px;font-weight:800;color:#111827;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.02em;}
+  .one-main{width:100%;border:none;border-radius:14px;background:#2563EB;color:#fff;font-family:inherit;font-size:19px;font-weight:800;padding:16px;cursor:pointer;}
+  .one-main:disabled{background:#CBD5E1;color:#475569;cursor:default;}
+  .one-sub{display:flex;gap:8px;margin-top:8px;}
+  .one-sub button{flex:1;border:1.4px solid #C5CDDA;background:#fff;color:#1F2937;font-family:inherit;font-size:14px;font-weight:700;border-radius:11px;padding:10px 4px;cursor:pointer;}
+  .one-side button:focus-visible,.dv-nav:focus-visible{outline:3px solid #93B4FF;outline-offset:2px;}
+  .one-note{font-size:12px;color:#5B6472;margin-top:12px;line-height:1.5;}
+
+  /* 처음 설정 (시연) */
+  .on-top{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#4B5563;margin-bottom:14px;}
+  .on-hero{font-size:27px;font-weight:800;line-height:1.3;letter-spacing:-.02em;color:#111827;margin:6px 0 8px;}
+  .on-sub{font-size:14px;color:#4B5563;line-height:1.5;margin-bottom:18px;}
+  .pm{display:flex;align-items:center;gap:12px;background:#fff;border-radius:15px;padding:14px;margin-bottom:8px;}
+  .pm .grow{flex:1;min-width:0;}
+  .pm b{display:block;font-size:15.5px;color:#111827;}
+  .pm span{font-size:12.5px;color:#4B5563;}
+  .pm em{font-style:normal;font-size:12.5px;font-weight:700;color:#5B6472;flex-shrink:0;}
+  .pm.ok em{color:#15803D;}
+  .view.on{display:flex;flex-direction:column;}
+  .view.on .btn-big{margin-top:auto;font-size:17px;padding:15px 0;flex-shrink:0;}
+  .sysd{position:absolute;inset:0;z-index:7;background:rgba(17,24,39,.5);display:flex;align-items:flex-end;padding:0 12px 34px;}
+  .sysd-box{width:100%;background:#fff;border-radius:28px;padding:22px 20px 10px;text-align:center;}
+  .sysd-box svg{display:block;margin:0 auto 12px;}
+  .sysd-box p{font-size:17px;font-weight:600;line-height:1.45;color:#111827;margin-bottom:14px;word-break:keep-all;}
+  .sysd-box button{display:block;width:100%;border:none;border-top:1px solid #E5E7EB;background:none;font-family:inherit;font-size:16px;font-weight:700;color:#1D4ED8;padding:14px 0;cursor:pointer;}
+  .pick{width:100%;background:#fff;border-radius:24px;padding:16px;}
+  .pick h3{font-size:16px;font-weight:800;margin-bottom:10px;color:#111827;}
+  .pick-g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+  .pick-g>div{height:128px;border-radius:10px;overflow:hidden;position:relative;background:#E5E7EB;cursor:pointer;}
+  .pick-g .tt{background:#fff;box-shadow:0 0 0 3px #2563EB;padding:5px;}
+  .pick-g .shot-g{height:118px;gap:2px;}
+  .pick-g .shot-g i{font-size:5px;padding:1px;}
+  .scan{position:relative;overflow:hidden;}
+  .scan::after{content:"";position:absolute;left:0;right:0;height:46px;background:linear-gradient(rgba(37,99,235,0),rgba(37,99,235,.35));animation:scan 1s linear infinite;}
+  @keyframes scan{from{top:-46px;}to{top:100%;}}
+  @media (prefers-reduced-motion:reduce){.scan::after,.device .hu{animation:none;}}
+  @media (max-width:860px){
+    .one body{overflow:auto;}
+    .one .one-stage{flex-direction:column;gap:18px;padding:12px;}
+    .one-side{width:100%;max-width:400px;}
+  }
+
   footer{text-align:center;margin-top:50px;font-size:13px;color:#8B93A0;}
   footer .updated{font-size:11.5px;margin-top:4px;}
 
@@ -558,7 +646,7 @@
     <span>아래 폰 화면은 눌러 볼 수 있는 시연 화면이에요 (실제 앱은 안드로이드용으로 준비 중). 버튼과 폰 아래쪽 탭(일정·알림·알림 설정)을 눌러 보세요.</span>
   </p>
 
-  <!-- 발표 시연용: 주소 뒤에 ?demo 를 붙여 열 때만 보인다 -->
+  <!-- 예전 발표 시연(폰 5대): 주소 뒤에 ?demo=5 를 붙여 열 때만 보인다 -->
   <section class="sim" aria-label="하루 빨리 보기" hidden>
     <div class="sim-top">
       <span class="sim-lab">하루 빨리 보기</span>
@@ -594,12 +682,82 @@
   <footer>
     <button type="button" class="wipe" id="wipe-records">기록 모두 지우기</button><br>
     서강대 스타트업 연계전공 수업 과제
-    <p class="updated">마지막으로 고친 날 2026-12-02</p>
+    <p class="updated">마지막으로 고친 날 2026-12-17</p>
   </footer>
 
 </div>
 
+<!-- 발표 시연: 주소 뒤에 ?demo 를 붙이면 이 무대(핸드폰 한 대)만 보인다. 새로 고치면 처음부터 -->
+<main class="one-stage">
+  <section class="one-side" aria-label="시연 조작">
+    <h2>길메이트 시연</h2>
+    <ol class="one-steps">
+      <li><button type="button" data-step="1"><i>1</i>앱 열기</button></li>
+      <li><button type="button" data-step="2"><i>2</i>권한 허용</button></li>
+      <li><button type="button" data-step="3"><i>3</i>시간표 넣기</button></li>
+      <li><button type="button" data-step="4"><i>4</i>약속 넣기</button></li>
+      <li><button type="button" data-step="5"><i>5</i>기상 알람</button></li>
+      <li><button type="button" data-step="6"><i>6</i>출발 → 하차 → 도착</button></li>
+    </ol>
+    <div class="one-clock"><span id="one-date"></span><b id="one-time"></b></div>
+    <button type="button" class="one-main" id="one-main">핸드폰에서 길메이트를 눌러 주세요</button>
+    <div class="one-sub">
+      <button type="button" id="one-auto" hidden>자동 재생</button>
+      <button type="button" id="one-sound">소리 켜짐</button>
+      <button type="button" id="one-reset">처음부터</button>
+    </div>
+    <p class="one-note">시간표와 집·학교 주소는 예시예요. 시계는 빨리 돌려서 보여 드려요.<br>서강대 스타트업 연계전공 수업 과제</p>
+  </section>
+  <div class="device" id="device">
+    <div class="dv-bar" aria-hidden="true"><span id="dv-time"></span><span><svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.3" y="5.5" width="3" height="6.5" rx="1"/><rect x="8.6" y="3" width="3" height="9" rx="1"/><rect x="12.9" y="0" width="3" height="12" rx="1"/></svg><svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x=".6" y=".6" width="20" height="10.8" rx="3" stroke="currentColor" stroke-width="1.2"/><rect x="2.4" y="2.4" width="14" height="7.2" rx="1.6" fill="currentColor"/><rect x="21.8" y="4" width="1.8" height="4" rx=".9" fill="currentColor"/></svg></span></div>
+    <div id="one-slot"></div>
+    <div class="dv-fade" id="dv-fade"><b></b><span></span></div>
+    <button type="button" class="dv-nav" id="dv-nav" aria-label="홈 화면으로"><i></i></button>
+  </div>
+</main>
+
 <!-- ═════════════ 화면 템플릿 ═════════════ -->
+
+<!-- 처음 설정 1 (시연): 권한 -->
+<template id="v-on1">
+  <div class="view on">
+    <div class="on-top"><span>길메이트</span><span>1 / 2</span></div>
+    <div class="on-hero">출발할 시간을<br>대신 챙겨드릴게요</div>
+    <p class="on-sub">기상부터 하차까지 알림을 만들려면 아래 권한이 필요해요.</p>
+    <div class="pm" data-pm="0"><div class="grow"><b>알림</b><span>기상 · 출발 · 하차 알림을 보내요</span></div><em>필수</em></div>
+    <div class="pm" data-pm="1"><div class="grow"><b>캘린더</b><span>휴대폰 일정을 이동 계획에 넣어요</span></div><em>선택</em></div>
+    <div class="pm" data-pm="2"><div class="grow"><b>위치</b><span>집과 학교 주소를 정할 때만 써요</span></div><em>선택</em></div>
+    <button type="button" class="btn btn-fill btn-big" data-one="start">시작하기</button>
+  </div>
+</template>
+
+<!-- 처음 설정 2 (시연): 집·학교와 시간표 -->
+<template id="v-on2">
+  <div class="view on">
+    <div class="on-top"><span>길메이트</span><span>2 / 2</span></div>
+    <div class="on-hero" style="font-size:23px;">시간표를 사진으로<br>넣어 주세요</div>
+    <div class="card" style="margin-top:6px;">
+      <div class="pin-row" style="margin-top:0;"><div class="grow"><div class="k">집</div><div class="v">관악구 신림동</div></div></div>
+      <div class="pin-row"><div class="grow"><div class="k">학교</div><div class="v">서초구 서초동</div></div></div>
+    </div>
+    <div data-tt>
+      <button type="button" class="btn btn-soft" style="width:100%;padding:16px 9px;" data-one="pick">에브리타임 시간표 사진 고르기</button>
+      <p class="small" style="margin-top:8px;color:#4B5563;">고른 사진만 읽어요.</p>
+    </div>
+    <button type="button" class="btn btn-fill btn-big" data-one="finish" hidden>일정 만들기</button>
+  </div>
+</template>
+
+<!-- 시간표 사진 모양 (사진 고르기와 읽는 중 화면에서 같이 씀) -->
+<template id="one-shot">
+  <div class="shot-g">
+    <div><i style="top:3%;height:22%;background:#E8590C;">자료구조</i><i style="top:34%;height:22%;background:#7048E8;">선형대수</i></div>
+    <div><i style="top:64%;height:22%;background:#1C7ED6;">운영체제</i></div>
+    <div><i style="top:3%;height:22%;background:#E8590C;">자료구조</i></div>
+    <div><i style="top:64%;height:22%;background:#1C7ED6;">운영체제</i></div>
+    <div></div>
+  </div>
+</template>
 
 <!-- 경로: 집 → 학교 -->
 <template id="legs-school">
@@ -1455,14 +1613,30 @@
 
 <script>
 (function(){
-  var CLICKABLE='[data-go],[data-back],[data-tab],[data-toast],[data-shade],[data-ring],[data-modal],[data-close],[data-skip],[data-fix],[data-home],[data-ai],[data-save-event],[data-save-imp],[data-place-search],[data-place-pick],[data-day],[data-week],.tg,.seg,.sb';
+  // 발표 시연(?demo): 홈 화면 폰 한 대만 남겨 무대로 옮긴다. ?demo=5 는 예전처럼 폰 5대
+  var ONE=/[?&]demo(=(?!5)|&|$)/.test(location.search), one=null;
+  if(ONE){
+    document.documentElement.classList.add('one');
+    document.getElementById('one-slot').appendChild(document.querySelector('.phone[data-start="home"]'));
+    document.querySelectorAll('.screens .screen').forEach(function(x){ x.remove(); });
+    (function(h){
+      h.querySelectorAll('.hs-bar,.widget-name,.hs-hint').forEach(function(x){ x.remove(); });
+      h.querySelector('.view').insertAdjacentHTML('afterbegin','<div class="hc"><b></b><span></span></div>');
+      h.querySelectorAll('.apps .app')[1].setAttribute('data-one','open');
+    })(document.getElementById('v-home').content);
+    document.getElementById('v-new').content.querySelectorAll('p,div').forEach(function(n){ if(!n.children.length&&/새로 고쳐도 남아요/.test(n.textContent)) n.textContent='저장하면 일정 화면의 시간표에 들어가요.'; });
+  }
+  // 2026-12-15 에 이 사이트의 길찾기로 받아 둔 결과 (토요일 10시 홍대입구역). 시연 중 길찾기가 안 될 때만 쓴다
+  var SAVED_ROUTE={min:36,rides:[{line:'2호선',from:'신림역',to:'홍대입구역',at:12,dur:21,tt:true,nx:'신대방역'}]};
+  function within(p,ms){ return Promise.race([p,new Promise(function(r){ setTimeout(function(){ r(null); },ms); })]); }
+  var CLICKABLE='[data-one],[data-go],[data-back],[data-tab],[data-toast],[data-shade],[data-ring],[data-modal],[data-close],[data-skip],[data-fix],[data-home],[data-ai],[data-save-event],[data-save-imp],[data-place-search],[data-place-pick],[data-day],[data-week],.tg,.seg,.sb';
 
   // ── 브라우저 저장: 내가 등록한 일정(gilmate.schedule)과 쓰던 내용(gilmate.draft)만 이 브라우저에 둔다.
   //    서버·로그인 없음. 저장이 막힌 브라우저(시크릿 창 등)에서는 창이 열려 있는 동안만 기억한다 ──
   var KEY_EVENTS='gilmate.schedule', KEY_DRAFT='gilmate.draft';
   var store=(function(){
-    var mem={}, ok=true;
-    try{ localStorage.setItem('gilmate.test','1'); localStorage.removeItem('gilmate.test'); }catch(e){ ok=false; }
+    var mem={}, ok=!ONE;                           // 시연은 저장하지 않는다 (새로 고치면 처음부터)
+    if(ok) try{ localStorage.setItem('gilmate.test','1'); localStorage.removeItem('gilmate.test'); }catch(e){ ok=false; }
     return {
       ok:function(){ return ok; },
       get:function(k,def){
@@ -1494,7 +1668,7 @@
       }
     };
   })();
-  var warnedNoStore=false;
+  var warnedNoStore=ONE;
   function warnIfNoStore(phone){
     if(store.ok()||warnedNoStore) return;
     warnedNoStore=true;
@@ -1820,16 +1994,21 @@
   // 저장한 뒤 예시 집(신림동)에서 가는 실제 대중교통 경로를 한 번 묻는다. 못 찾으면 예시 이동 시간을 그대로 쓴다
   function findRoute(phone,at,d){
     if(!d.place||d.place==='집'||d.place==='학교') return;
-    fetch('/api/route',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q:d.place,x:+d.px||0,y:+d.py||0,by:toM(d.start)-10,dow:new Date(+d.date.slice(0,4),+d.date.slice(5,7)-1,+d.date.slice(8,10)).getDay()})})
-      .then(function(r){ return r.json(); }).catch(function(){ return null; })
+    var ask=fetch('/api/route',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q:d.place,x:+d.px||0,y:+d.py||0,by:toM(d.start)-10,dow:new Date(+d.date.slice(0,4),+d.date.slice(5,7)-1,+d.date.slice(8,10)).getDay()})})
+      .then(function(r){ return r.json(); }).catch(function(){ return null; });
+    if(one) one.routing(true);
+    (ONE?within(ask,7000):ask)
       .then(function(r){
-        var rt=r&&r.ok?cleanRoute(r):null; if(!rt) return;
+        var rt=r&&r.ok?cleanRoute(r):null, kept=false;
+        if(!rt&&ONE&&/홍대입구/.test(d.place)&&d.start==='10:00'){ rt=cleanRoute(SAVED_ROUTE); kept=true; }
+        if(one) setTimeout(function(){ one.routing(false); },0);
+        if(!rt) return;
         var list=loadEvents(), hit=list.filter(function(x){ return x.at===at; })[0];
         if(!hit) return;                           // 그사이 지웠으면 그만
         hit.route=rt; store.set(KEY_EVENTS,list);
         document.querySelectorAll('.phone').forEach(function(p){ var tid=p._stack[p._stack.length-1].id; if(tid==='alerts') render(p); else if(tid==='schedule') renderWeek(p); });
         var n=sim.reload();
-        toast(phone,'가는 길을 찾았어요 · 이동 '+rt.min+'분'+(n?' · 그날 알림 '+n+'개':''));
+        toast(phone,(kept?'저장해 둔 길로 계산했어요 · 이동 ':'가는 길을 찾았어요 · 이동 ')+rt.min+'분'+(n?' · 그날 알림 '+n+'개':''));
       });
   }
   function cleanRoute(r){
@@ -2061,6 +2240,7 @@
     // 알람 화면이 맨 위에 있는 동안만 알람음이 울린다
     if(top.id==='ring') audio.startAlarm(phone._id); else audio.stopAlarm(phone._id);
     if(sim) sim.afterRender(phone);
+    if(one) one.rendered(phone,top.id);
   }
 
   function toast(phone,msg){
@@ -2105,6 +2285,7 @@
     var el=e.target.closest(CLICKABLE);
     if(!el || !phone.contains(el)) return;
 
+    if(el.dataset.one){ one.act(phone,el.dataset.one); return; }
     if(el.classList.contains('tg')){
       el.classList.toggle('on');
       el.setAttribute('aria-pressed',el.classList.contains('on'));
@@ -2283,7 +2464,7 @@
   // ── 「하루 빨리 보기」: 고른 날의 알림을 시연 시계로 차례로 띄운다. 알림은 홈 화면 폰에 뜬다 ──
   //    고를 수 있는 날: 이번 주 수요일(길 막히는 날 예시), 직접 등록한 일정이 있는 앞으로 14일
   var sim=(function(){
-    if(/[?&]demo(=|&|$)/.test(location.search)) document.querySelector('.sim').hidden=false;   // 평소에는 숨김
+    if(/[?&]demo=5/.test(location.search)) document.querySelector('.sim').hidden=false;   // 평소에는 숨김
     var START=410, MIN=390, MAX=1380;            // 06:50 · 06:30 · 23:00 (하루의 몇 분째, 날마다 바뀐다)
     var t=START, active=false, playing=false, speed=2, timer=null, last=0;
     var extra=[], waitRing=null, resumeAfter=false, ringEv=null;
@@ -2371,6 +2552,7 @@
     }
     function decorate(phone){
       var c=active?{date:date,t:t,later:later()}:cal.real(), trs=cal.trips(c.date,!!c.later);
+      if(one) one.clock(fmt(c.t),cal.full(c.date));
       var tr=trs.filter(function(x){ return c.t>=x.dep&&c.t<x.arr; })[0];
       var sh=phone.querySelector('.shade');
       if(sh){
@@ -2462,13 +2644,14 @@
       p.appendChild(b);
       audio.chime();
       clearTimeout(p._hu);
-      p._hu=setTimeout(function(){ b.remove(); },4000);
+      p._hu=setTimeout(function(){ b.remove(); },ONE?(playing?5000:12000):4000);
     }
     function ring(ev){
       resumeAfter=playing; pause();
       ringEv=ev; waitRing=homePhone;
       homePhone._stack.push({id:'ring',data:{time:fmt(ev.min),title:ev.title,body:ev.body}});
       render(homePhone);
+      if(ONE) return;
       try{ homePhone.scrollIntoView({behavior:'smooth',block:'center',inline:'center'}); }catch(e){ homePhone.scrollIntoView(); }
     }
 
@@ -2553,6 +2736,10 @@
         return EVENTS.length;
       },
       decorate:decorate,
+      phone:function(){ return homePhone; },
+      left:function(){ return all().filter(function(e){ return e.min>t; }); },   // 남은 알림
+      press:function(id,v){ var el=$(id); if(v!=null){ el.value=v; el.dispatchEvent(new Event('input')); }else el.click(); },
+      playing:function(){ return playing; },
       // 알람 화면을 떠나면(끄기·5분 뒤) 시계를 다시 돌린다
       afterRender:function(phone){
         decorate(phone);
@@ -2573,6 +2760,160 @@
   })();
   window.__gilmateSim=sim.state;  // 확인용 (시연 상태 읽기만)
 
+  // ── 발표 시연(?demo): 홈 화면 → 처음 설정 → 일정 → 홈 화면에서 위젯과 알림 ──
+  if(ONE) one=(function(){
+    var P=sim.phone(), set=false, saved=false, live=false, routing=false, asked=0, moving=false, topId='home';
+    var PERM=[['알림을 보내도록',['허용','허용 안함']],['캘린더에 액세스하도록',['허용','허용 안함']],['이 기기의 위치 정보에 액세스하도록',['앱 사용 중에만 허용','이번만 허용','허용 안함']]];
+    function $(id){ return document.getElementById(id); }
+    function txt(id,v){ var e=$(id); if(e.textContent!==v) e.textContent=v; }
+    function go(id){ goTab(P,id); }
+    function sat(){ var d=cal.add(cal.mon,5); return cal.iso(d<cal.today?cal.add(d,7):d); }
+
+    // 날짜와 시각은 미리 채워 두고, 제목과 장소만 직접 적는다
+    store.set(KEY_DRAFT,{date:sat(),start:'10:00',end:'12:00',repeat:'한 번',place:''});
+
+    function perm(i){
+      var old=P.querySelector('.sysd'); if(old) old.remove();
+      if(i>=PERM.length){ setTimeout(function(){ if(topId==='on1') go('on2'); },350); return; }
+      asked=i;
+      var w=document.createElement('div'); w.className='sysd'; w.setAttribute('role','alertdialog'); w.setAttribute('aria-label','권한 요청');
+      w.innerHTML='<div class="sysd-box"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+
+        ['<path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/>','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>','<path d="M12 21s-7-6.5-7-11.5A7 7 0 0 1 19 9.5C19 14.5 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/>'][i]+'</svg><p></p></div>';
+      w.querySelector('p').textContent='길메이트에서 '+PERM[i][0]+' 허용하시겠습니까?';
+      PERM[i][1].forEach(function(t){
+        var b=document.createElement('button'); b.type='button'; b.textContent=t; b.setAttribute('data-one',t==='허용 안함'?'deny':'allow');
+        w.firstChild.appendChild(b);
+      });
+      P.appendChild(w); w.querySelector('button').focus({preventScroll:true});
+    }
+    function shot(){ return document.getElementById('one-shot').content.cloneNode(true); }
+    function sheet(){
+      var w=document.createElement('div'); w.className='sysd';
+      w.innerHTML='<div class="pick"><h3>사진 선택</h3><div class="pick-g"><div class="tt" data-one="photo" role="button" tabindex="0" aria-label="시간표 사진"></div><div data-one="other" role="button" tabindex="0" aria-label="풍경 사진" style="background:linear-gradient(#93C5FD 55%,#86EFAC 55%)"></div><div data-one="other" role="button" tabindex="0" aria-label="노을 사진" style="background:linear-gradient(#FDBA74,#F472B6 60%,#6366F1)"></div></div></div>';
+      w.querySelector('.tt').appendChild(shot()); P.appendChild(w);
+    }
+    function read(){
+      var w=P.querySelector('.sysd'), box=P.querySelector('[data-tt]'); if(w) w.remove();
+      box.innerHTML='<div class="shot scan"></div><p class="label" style="text-align:center;font-size:14px;">시간표를 읽는 중…</p>';
+      box.firstChild.appendChild(shot());
+      setTimeout(function(){
+        if(topId!=='on2'||!box.isConnected) return;
+        box.innerHTML='<div class="label" style="font-size:13.5px;">읽은 수업 3개 <span style="font-weight:500;color:#5B6472;">· 예시 시간표</span></div><div class="cls" style="background:#fff;">'+
+          [['자료구조','월·수 09:00'],['선형대수','월 11:00'],['운영체제','화·목 13:00']].map(function(c){ return '<div class="cls-row" style="padding:11px 12px;"><div class="bul"></div><div class="n" style="font-size:15px;">'+c[0]+'</div><div class="w" style="font-size:13.5px;">'+c[1]+'</div></div>'; }).join('')+'</div>';
+        P.querySelector('[data-one="finish"]').hidden=false;
+      },1400);
+    }
+
+    // 약속을 안 넣고 건너뛰었을 때 같은 약속을 넣어 준다
+    function ensure(){
+      set=true;
+      if(!saved) saved=commit(P,{title:'조별 과제',date:sat(),start:'10:00',end:'12:00',repeat:'한 번',place:'홍대입구역',memo:''});
+    }
+    function fade(a,b,then){
+      var f=$('dv-fade'); f.querySelector('b').textContent=a; f.querySelector('span').textContent=b;
+      moving=true; f.classList.add('show'); ui();
+      setTimeout(then,450);
+      setTimeout(function(){ f.classList.remove('show'); moving=false; ui(); },1500);
+    }
+    function dayName(){ return DOW[sim.day().date.getDay()]+'요일'; }
+    function morning(skipWake){
+      fade(dayName()+' 아침',cal.full(sim.day().date),function(){
+        live=true; sim.press('sim-reset');
+        var g=skipWake&&sim.left().filter(function(e){ return e.kc==='go'; })[0];
+        if(g) sim.press('sim-range',g.min-5);
+        ui();
+      });
+    }
+    function next(){
+      if(moving||routing||!saved) return;
+      if(!live){ if(topId!=='home') go('home'); else morning(); return; }
+      if(topId==='ring'){ P.querySelector('.ring-off').click(); return; }
+      if(!sim.left().length){ location.reload(); return; }
+      if(topId!=='home') go('home');
+      sim.press('sim-next'); ui();
+    }
+    function step(){
+      if(live) return topId==='ring'||sim.left().some(function(e){ return e.kc==='wake'; })?5:6;
+      if(saved) return 5;
+      if(topId==='on1') return 2;
+      if(topId==='on2') return 3;
+      return set?4:1;
+    }
+    // 왼쪽 단계를 누르면 그 단계로 건너뛴다 (막혔을 때)
+    function jump(n){
+      if(moving) return;
+      audio.unlock();
+      if(n===1){ location.reload(); return; }
+      if(n<4){ if(!set&&!saved) go('on'+(n-1)); return; }   // 설정을 마친 뒤에는 [처음부터]로 돌아간다
+      if(n===4){ if(!live){ set=true; go('schedule'); } return; }
+      if(topId==='ring') P.querySelector('.ring-off').click();
+      ensure(); go('home');
+      (function wait(){ if(routing) setTimeout(wait,150); else morning(n===6); })();
+    }
+    function ui(){
+      var n=step(), m=$('one-main'), l=live?sim.left():[], lab, off=false;
+      document.querySelectorAll('.one-steps button').forEach(function(b){
+        var k=+b.dataset.step, c=k<n?'done':k===n?'on':'';
+        if(b.className===c) return;
+        b.className=c;
+        if(k===n) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current');
+      });
+      if(live) lab=topId==='ring'?'알람 끄기':l.length?'다음 알림 ▶':'처음부터 다시';
+      else if(saved){ lab=routing?'가는 길을 찾는 중…':topId==='home'?dayName()+' 아침으로 ▶':'홈 화면으로'; off=routing; }
+      else{ off=true; lab=['핸드폰에서 길메이트를 눌러 주세요','권한을 허용해 주세요','시간표 사진을 골라 주세요','일정 등록을 눌러 주세요'][n-1]; }
+      txt('one-main',lab); m.disabled=off||moving;
+      $('one-auto').hidden=!live||!l.length; txt('one-auto',sim.playing()?'멈춤':'자동 재생');
+      txt('one-sound',audio.isOn()?'소리 켜짐':'소리 꺼짐');
+    }
+    function fit(){
+      var small=innerWidth<=860, z=small?Math.min(1,(innerWidth-24)/384):Math.min(1.4,(innerHeight-28)/784);
+      $('device').style.zoom=z;
+      document.querySelector('.one-side').style.zoom=small?1:Math.max(.7,Math.min(1.2,z));
+    }
+
+    $('one-main').addEventListener('click',function(){ audio.unlock(); next(); });
+    $('one-auto').addEventListener('click',function(){ if(topId!=='home'&&topId!=='ring') go('home'); sim.press('sim-play'); ui(); });
+    $('one-sound').addEventListener('click',function(){ audio.setOn(!audio.isOn()); ui(); });
+    $('one-reset').addEventListener('click',function(){ location.reload(); });
+    $('dv-nav').addEventListener('click',function(){ if(!moving&&topId!=='home'&&topId!=='ring') go('home'); });
+    document.querySelectorAll('.one-steps button').forEach(function(b){ b.addEventListener('click',function(){ jump(+b.dataset.step); }); });
+    // 오른쪽 화살표: 다음 (입력칸에서는 쓰지 않는다)
+    document.addEventListener('keydown',function(e){
+      if(e.key!=='ArrowRight'||(e.target.closest&&e.target.closest('input,select,textarea'))) return;
+      e.preventDefault(); if(!$('one-main').disabled) next();
+    });
+    addEventListener('resize',fit); fit();
+
+    return {
+      tick:ui,
+      routing:function(v){ routing=v; if(v) saved=true; ui(); },
+      clock:function(hm,day){
+        txt('dv-time',hm); txt('one-time',hm); txt('one-date',day);
+        var h=P.querySelector('.hc'); if(h){ h.firstChild.textContent=hm; h.lastChild.textContent=day; }
+      },
+      rendered:function(phone,id){
+        topId=id; phone.dataset.top=id;
+        $('device').toggleAttribute('data-dark',id==='ring');
+        if(id==='new'){ var f=phone.querySelector('[data-form="new"]'), v=phone.querySelector('.view'); v.scrollTop=f.offsetTop-v.offsetTop-8; }
+        var w=phone.querySelector('.widget'); if(w) w.style.display=set?'':'none';   // 설정을 마쳐야 위젯이 생긴다
+        ui();
+      },
+      act:function(phone,a){
+        if(a==='open') go(set?'schedule':'on1');
+        else if(a==='start') perm(0);
+        else if(a==='allow'||a==='deny'){
+          var r=phone.querySelector('[data-pm="'+asked+'"]'), y=a==='allow';
+          r.classList.toggle('ok',y); r.querySelector('em').textContent=y?'✓ 허용됨':'허용 안 함';
+          perm(asked+1);
+        }
+        else if(a==='pick') sheet();
+        else if(a==='photo') read();
+        else if(a==='other') toast(phone,'시간표 사진을 골라 주세요');
+        else if(a==='finish'){ set=true; go('schedule'); toast(phone,'이동 계획과 알림을 만들었어요 · 홈 화면에 위젯도 넣었어요'); }
+      }
+    };
+  })();
+
   document.querySelectorAll('.phone').forEach(function(p,i){
     p._id=i;
     p._stack=[{id:p.dataset.start}];
@@ -2590,6 +2931,7 @@
     if(cal.stale()){ location.reload(); return; }
     document.querySelectorAll('.phone').forEach(sim.decorate);
   },1000);
+  if(one) setInterval(one.tick,300);               // 자동 재생 중 단계 표시
 })();
 </script>
 </body>
