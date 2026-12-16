@@ -1,5 +1,5 @@
 // 대중교통 경로 (카카오맵 REST API). 키는 Vercel 환경 변수 KAKAO_REST_API_KEY 에만 둔다.
-// 출발지는 시연용 예시 집(관악구 신림동) 하나로 고정한다. 고객의 위치나 집 주소는 받지 않는다.
+// 출발지는 시연용 예시 집(관악구 신림동)이고, 시연 화면에서 집을 검색해 고르면 그 좌표(hx, hy)만 받아 쓴다. 저장하지 않는다.
 // 도착지는 좌표(x, y)나 장소 이름(q)으로 받고, 저장하지 않는다. 지하철은 서울시 열차 시간표로 실제 열차를 찾는다.
 const HOME = { x: '126.9290', y: '37.4810' };
 
@@ -122,6 +122,8 @@ module.exports = async (req, res) => {
   let x = Number(body.x);
   let y = Number(body.y);
   const q = typeof body.q === 'string' ? body.q.trim().slice(0, 40).replace(/\s+(앞|근처|쪽)$/, '') : ''; // "신촌역 2번 출구 앞" → "신촌역 2번 출구"
+  const picked = inKorea(Number(body.hx), Number(body.hy));
+  const from = picked ? { x: Number(body.hx), y: Number(body.hy) } : HOME;
   const headers = { Authorization: `KakaoAK ${key}` };
   try {
     if (!inKorea(x, y)) {
@@ -132,14 +134,14 @@ module.exports = async (req, res) => {
       x = Number(d.x);
       y = Number(d.y);
     }
-    const u = `https://dapi.kakao.com/v2/routing/publictraffic?start_x=${HOME.x}&start_y=${HOME.y}&end_x=${x}&end_y=${y}`;
+    const u = `https://dapi.kakao.com/v2/routing/publictraffic?start_x=${from.x}&start_y=${from.y}&end_x=${x}&end_y=${y}`;
     const r = await fetch(u, { headers });
     if (!r.ok) return res.status(200).json({ ok: false, reason: `kakao ${r.status}` });
     const data = await r.json();
     if (data.status !== 'OK') return res.status(200).json({ ok: false, reason: clean(data.status, 30) });
     // 걸어가서 지하철만 타는 경로가 10분 안 차이면 먼저 고른다 (짧은 마을버스를 끼우지 않게)
     const cost = (p) => p.total + (p.rides.some((x) => x.m === 'bus') ? 10 : 0);
-    const list = (data.routes || []).map((r) => shorten(r, [Number(HOME.x), Number(HOME.y)], [x, y])).filter(Boolean).sort((a, b) => cost(a) - cost(b));
+    const list = (data.routes || []).map((r) => shorten(r, [Number(from.x), Number(from.y)], [x, y])).filter(Boolean).sort((a, b) => cost(a) - cost(b));
     if (!list.length) return res.status(200).json({ ok: false, reason: 'none' });
     // 도착해야 할 시각(분)과 요일. 1 평일 · 2 토요일 · 3 일요일 (공휴일은 구분하지 않는다)
     const by = Number(body.by) > 0 && Number(body.by) < 1440 ? Math.round(Number(body.by)) : 600;

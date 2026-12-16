@@ -550,11 +550,13 @@
   .one-steps .done i{background:#BFD3FF;color:#1E40AF;}
   .one-steps .on{background:#fff;color:#111827;font-weight:800;}
   .one-steps .on i{background:#2563EB;color:#fff;}
-  .one-clock{margin:18px 0 12px;background:#fff;border-radius:16px;padding:14px 18px;}
-  .one-clock span{display:block;font-size:14px;font-weight:600;color:#4B5563;}
-  .one-clock b{font-size:40px;font-weight:800;color:#111827;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.02em;}
-  .one-main{width:100%;border:none;border-radius:14px;background:#2563EB;color:#fff;font-family:inherit;font-size:19px;font-weight:800;padding:16px;cursor:pointer;}
-  .one-main:disabled{background:#CBD5E1;color:#475569;cursor:default;}
+  .one-box{margin:16px 0 10px;background:#fff;border-radius:16px;padding:14px;}
+  .one-hint{font-size:16px;font-weight:700;color:#111827;line-height:1.4;padding:0 4px;}
+  .one-times{display:flex;flex-direction:column;gap:6px;max-height:246px;overflow:auto;}
+  .one-times:not(:empty){margin-top:10px;}
+  .one-times button{flex-shrink:0;display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:none;border-radius:12px;background:#EEF2F9;color:#1F2937;font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;padding:8px 14px;cursor:pointer;}
+  .one-times b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em;}
+  .one-times .on{background:#2563EB;color:#fff;}
   .one-sub{display:flex;gap:8px;margin-top:8px;}
   .one-sub button{flex:1;border:1.4px solid #C5CDDA;background:#fff;color:#1F2937;font-family:inherit;font-size:14px;font-weight:700;border-radius:11px;padding:10px 4px;cursor:pointer;}
   .one-side button:focus-visible,.dv-nav:focus-visible{outline:3px solid #93B4FF;outline-offset:2px;}
@@ -571,6 +573,11 @@
   .pm em{font-style:normal;font-size:12.5px;font-weight:700;color:#5B6472;flex-shrink:0;}
   .pm.ok em{color:#15803D;}
   .view.on{display:flex;flex-direction:column;}
+  .view.on>*{flex-shrink:0;}
+  .pin>.k{font-size:13px;font-weight:700;color:#374151;}
+  .pin .v{font-size:15px;}
+  .pin .small{color:#4B5563;margin-top:2px;}
+  .pin .pl-row input.fv{font-size:15px;min-height:42px;}
   .view.on .btn-big{margin-top:auto;font-size:17px;padding:15px 0;flex-shrink:0;}
   .sysd{position:absolute;inset:0;z-index:7;background:rgba(17,24,39,.5);display:flex;align-items:flex-end;padding:0 12px 34px;}
   .sysd-box{width:100%;background:#fff;border-radius:28px;padding:22px 20px 10px;text-align:center;}
@@ -694,19 +701,20 @@
     <ol class="one-steps">
       <li><button type="button" data-step="1"><i>1</i>앱 열기</button></li>
       <li><button type="button" data-step="2"><i>2</i>권한 허용</button></li>
-      <li><button type="button" data-step="3"><i>3</i>시간표 넣기</button></li>
-      <li><button type="button" data-step="4"><i>4</i>약속 넣기</button></li>
-      <li><button type="button" data-step="5"><i>5</i>기상 알람</button></li>
-      <li><button type="button" data-step="6"><i>6</i>출발 → 하차 → 도착</button></li>
+      <li><button type="button" data-step="3"><i>3</i>집 · 학교 검색</button></li>
+      <li><button type="button" data-step="4"><i>4</i>시간표 넣기</button></li>
+      <li><button type="button" data-step="5"><i>5</i>약속 넣기</button></li>
+      <li><button type="button" data-step="6"><i>6</i>알림 받기</button></li>
     </ol>
-    <div class="one-clock"><span id="one-date"></span><b id="one-time"></b></div>
-    <button type="button" class="one-main" id="one-main">핸드폰에서 길메이트를 눌러 주세요</button>
+    <div class="one-box">
+      <p class="one-hint" id="one-hint" role="status"></p>
+      <div class="one-times" id="one-times"></div>
+    </div>
     <div class="one-sub">
-      <button type="button" id="one-auto" hidden>자동 재생</button>
       <button type="button" id="one-sound">소리 켜짐</button>
       <button type="button" id="one-reset">처음부터</button>
     </div>
-    <p class="one-note">시간표와 집·학교 주소는 예시예요. 시계는 빨리 돌려서 보여 드려요.<br>서강대 스타트업 연계전공 수업 과제</p>
+    <p class="one-note">시간표는 예시예요. 시각을 누르면 그 시각의 화면으로 바로 바뀌어요.<br>서강대 스타트업 연계전공 수업 과제</p>
   </section>
   <div class="device" id="device">
     <div class="dv-bar" aria-hidden="true"><span id="dv-time"></span><span><svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.3" y="5.5" width="3" height="6.5" rx="1"/><rect x="8.6" y="3" width="3" height="9" rx="1"/><rect x="12.9" y="0" width="3" height="12" rx="1"/></svg><svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x=".6" y=".6" width="20" height="10.8" rx="3" stroke="currentColor" stroke-width="1.2"/><rect x="2.4" y="2.4" width="14" height="7.2" rx="1.6" fill="currentColor"/><rect x="21.8" y="4" width="1.8" height="4" rx=".9" fill="currentColor"/></svg></span></div>
@@ -721,7 +729,7 @@
 <!-- 처음 설정 1 (시연): 권한 -->
 <template id="v-on1">
   <div class="view on">
-    <div class="on-top"><span>길메이트</span><span>1 / 2</span></div>
+    <div class="on-top"><span>길메이트</span><span>1 / 3</span></div>
     <div class="on-hero">출발할 시간을<br>대신 챙겨드릴게요</div>
     <p class="on-sub">기상부터 하차까지 알림을 만들려면 아래 권한이 필요해요.</p>
     <div class="pm" data-pm="0"><div class="grow"><b>알림</b><span>기상 · 출발 · 하차 알림을 보내요</span></div><em>필수</em></div>
@@ -731,15 +739,24 @@
   </div>
 </template>
 
-<!-- 처음 설정 2 (시연): 집·학교와 시간표 -->
+<!-- 처음 설정 2 (시연): 집·학교 검색 (카카오 장소 검색) -->
 <template id="v-on2">
   <div class="view on">
-    <div class="on-top"><span>길메이트</span><span>2 / 2</span></div>
+    <div class="on-top"><span>길메이트</span><span>2 / 3</span></div>
+    <div class="on-hero" style="font-size:23px;">집과 학교를<br>알려 주세요</div>
+    <p class="on-sub" style="margin-bottom:12px;">이동 시간을 계산하는 데만 써요.</p>
+    <div class="card pin" data-pin="home"></div>
+    <div class="card pin" data-pin="school"></div>
+    <button type="button" class="btn btn-fill btn-big" data-one="pinned" hidden>다음</button>
+  </div>
+</template>
+
+<!-- 처음 설정 3 (시연): 시간표 -->
+<template id="v-on3">
+  <div class="view on">
+    <div class="on-top"><span>길메이트</span><span>3 / 3</span></div>
     <div class="on-hero" style="font-size:23px;">시간표를 사진으로<br>넣어 주세요</div>
-    <div class="card" style="margin-top:6px;">
-      <div class="pin-row" style="margin-top:0;"><div class="grow"><div class="k">집</div><div class="v">관악구 신림동</div></div></div>
-      <div class="pin-row"><div class="grow"><div class="k">학교</div><div class="v">서초구 서초동</div></div></div>
-    </div>
+    <p class="on-sub">수업을 하나씩 적지 않아도 돼요.</p>
     <div data-tt>
       <button type="button" class="btn btn-soft" style="width:100%;padding:16px 9px;" data-one="pick">에브리타임 시간표 사진 고르기</button>
       <p class="small" style="margin-top:8px;color:#4B5563;">고른 사진만 읽어요.</p>
@@ -1624,6 +1641,7 @@
       h.querySelector('.view').insertAdjacentHTML('afterbegin','<div class="hc"><b></b><span></span></div>');
       h.querySelectorAll('.apps .app')[1].setAttribute('data-one','open');
     })(document.getElementById('v-home').content);
+    document.querySelectorAll('#v-new').forEach(function(n){ n.content.querySelectorAll('[data-field="place"] .on').forEach(function(x){ x.classList.remove('on'); }); });   // 장소도 비워 둔 채 시작한다
     document.getElementById('v-new').content.querySelectorAll('p,div').forEach(function(n){ if(!n.children.length&&/새로 고쳐도 남아요/.test(n.textContent)) n.textContent='저장하면 일정 화면의 시간표에 들어가요.'; });
   }
   // 2026-12-15 에 이 사이트의 길찾기로 받아 둔 결과 (토요일 10시 홍대입구역). 시연 중 길찾기가 안 될 때만 쓴다
@@ -1766,6 +1784,42 @@
       6:{rows:[],trip:null,deps:[]},
       0:{rows:[],trip:null,deps:[]}
     };
+    // 시연(?demo)에서 고른 집·학교의 실제 길로 예시 학교 길을 바꾼다. r: {540: 09:00 수업 길, 780: 13:00 수업 길}
+    var SCHOOL=null;
+    function setSchool(r){
+      function mk(st,cls,ev,next){
+        var x=r[st], go=x.min, dep=st-SPARE-go, rs=x.rides, f=rs[0], l=rs[rs.length-1], sure=function(y){ return y.tt?'':'쯤'; }, o={ev:ev}, rows=[];
+        if(dep-PREP>=0) rows.push(row(hm(dep-PREP),'기상','wake','기상 알람',hm(dep)+' 출발 · '+cls+' (학교) · 이동 '+go+'분',o));
+        rows.push(row(hm(dep),'출발','go',ro(f.from)+' 출발할 시간',f.line+' '+hm(dep+f.at)+sure(f)+' 탑승 · '+cls,o));
+        rs.forEach(function(y,i){ if(i) rows.push(row(hm(dep+Math.max(0,rs[i-1].at+rs[i-1].dur-2)),'정류장·역','stn','곧 '+rs[i-1].to+' 환승','내려서 '+y.line+' '+hm(dep+y.at)+sure(y)+' 탑승 → '+y.to,o)); });
+        rows.push(row(hm(dep+l.at+Math.max(0,l.dur-2)),'정류장·역','stn','곧 '+l.to+'에서 내려요',l.line+' '+hm(dep+l.at+l.dur)+sure(l)+' 도착 · 내릴 준비를 하세요',o));
+        rows.push(row(hm(dep+go),'도착','arr','학교 도착 예정','지금: '+cls+(next?' · 다음: '+next:''),o));
+        return {rows:rows,dep:{at:dep,time:hm(dep),dest:'학교 · '+cls,sub:hm(Math.max(0,dep-PREP))+' 기상 · 이동 '+go+'분'},
+          trip:{own:true,to:'학교',rides:rs,dep:dep,arr:dep+go,at:hm(dep+go),ttl:'학교 · '+cls,met:'출발 '+hm(dep)+' · 도착 예정 '+hm(dep+go)+' · '+go+'분'}};
+      }
+      var am=mk(540,'자료구조 09:00','ds','선형대수 11:00'), wed=mk(540,'자료구조 09:00','ds','동아리 회의 18:00'), pm=mk(780,'운영체제 13:00','os'), home=r[540].min;
+      function back(t,ev,after){ return {row:row(t,'출발','go','오늘 일정 끝 · 귀가','집까지 약 '+home+'분',{ev:ev}),dep:{at:toM(t),time:t,dest:'집 · 오늘 일정 끝 · 귀가',sub:after+' 끝나고 · 이동 약 '+home+'분'}}; }
+      var b1=back('14:15','os','운영체제'), b2=back('19:30','club','동아리 회의');
+      PLAN[1]={rows:am.rows.concat(PLAN[1].rows.slice(5)),trip:am.trip,deps:[am.dep].concat(PLAN[1].deps.slice(1))};
+      PLAN[2]=PLAN[4]={rows:pm.rows.concat([b1.row]),trip:pm.trip,deps:[pm.dep,b1.dep]};
+      PLAN[3]={rows:wed.rows.concat([row('17:45','다음 일정','nxt','다음 일정: 동아리 회의','18:00 · 학생회관',{ev:'club'}),b2.row]),trip:wed.trip,deps:[wed.dep,b2.dep]};
+      SCHOOL={min:home,rides:r[540].rides.map(function(y){ var c={}; for(var k in y) c[k]=y[k]; c.tt=false; return c; })};
+      // 시간표의 「이동」 칸과 일정 세부정보의 길
+      function px(m){ return m*34/60+'px'; }
+      document.getElementById('v-schedule').content.querySelectorAll('.gcol').forEach(function(c,i){
+        var mv=c.querySelectorAll('.ev.mv'), p=i===0||i===2?am:i===1||i===3?pm:null; if(!p) return;
+        var st=p===am?540:780, top=Math.max(0,p.trip.dep-480);
+        mv[0].style.top=px(top); mv[0].style.height=px(st-480-top);
+        [].slice.call(mv,1).forEach(function(m){ if(i!==0||m.hasAttribute('data-other')) m.style.height=px(home); });
+      });
+      ['v-schedule','v-alert'].forEach(function(id){
+        document.getElementById(id).content.querySelectorAll('[data-tripline]').forEach(function(e){
+          var t=e.dataset.tripline, p=/^집 08:07/.test(t)?am:/^집 12:07/.test(t)?pm:null;
+          e.dataset.tripline=p?'집 '+hm(p.trip.dep)+' 출발 → '+p.trip.at+' 도착 · '+(p.trip.arr-p.trip.dep)+'분':t.replace('(43분)','(약 '+home+'분)');
+          if(p) delete e.dataset.trip;
+        });
+      });
+    }
     function rowEl(r){
       var el=document.createElement('div'); el.className='nrow'; el.dataset.go='alert';
       ['time','kind','kc','title','body','live','route','ev'].forEach(function(k){ if(r[k]) el.dataset[k]=r[k]; });
@@ -1811,7 +1865,7 @@
       var out={rows:[],deps:[],trips:[]}, pl=PLAN[d.getDay()], base=baseTrip(pl,later);
       var firstBase=Math.min.apply(null,rowEls(d.getDay(),later).map(function(x){ return toM(x.dataset.time); }).concat([9999])), woke=false;
       ownEvents(d).forEach(function(x){
-        var st=toM(x.start), at=x.place||'', school=at==='학교', rt=school?{min:GO_SCHOOL,rides:schoolRides(0)}:x.route, go=rt?rt.min:GO_OTHER, dep=st-go-SPARE;
+        var st=toM(x.start), at=x.place||'', school=at==='학교', rt=school?SCHOOL||{min:GO_SCHOOL,rides:schoolRides(0)}:x.route, go=rt?rt.min:GO_OTHER, dep=st-go-SPARE;
         // 집에서 하는 일, 이미 학교에 있는 시간, 자정을 넘기는 출발은 시작 전 알림만
         if(!at||at==='집'||(school&&base&&base.arr<=st)||dep<0){
           out.rows.push(row(hm(Math.max(0,st-NEXT)),'다음 일정','nxt','다음 일정: '+x.title,[x.start,at].filter(Boolean).join(' · ')));
@@ -1889,7 +1943,7 @@
       });
     }
     return {add:add,full:full,md:md,ymd:ymd,iso:function(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); },today:today,mon:mon,
-      inTerm:function(d){ return d>=new Date(2026,8,1)&&d<=TERM_END; },fillAlerts:fillAlerts,stage:stage,dayEls:dayEls,deps:deps,trips:trips,ownEvents:ownEvents,
+      inTerm:function(d){ return d>=new Date(2026,8,1)&&d<=TERM_END; },fillAlerts:fillAlerts,setSchool:setSchool,stage:stage,dayEls:dayEls,deps:deps,trips:trips,ownEvents:ownEvents,
       real:function(){ var d=new Date(); return {dow:today.getDay(),date:today,t:d.getHours()*60+d.getMinutes()+d.getSeconds()/60}; },
       stale:function(){ return add(new Date(),0).getTime()!==today.getTime(); }};
   })();
@@ -1932,21 +1986,27 @@
     var input=form.querySelector('[name="placeq"]'), box=form.querySelector('[data-place-list]'), q=input.value.trim();
     if(q.length<2){ toast(phone,'장소 이름을 두 글자 이상 적어 주세요'); return; }
     var no=form._pq=(form._pq||0)+1;
+    // 그사이 다시 검색했거나 글자를 고쳤으면 버린다
+    askPlaces(q,box,function(){ return no===form._pq; },function(b,x){ b.setAttribute('data-place-pick',str(x.name,40)); },function(say,none){ say((none?'찾은 곳이 없어요.':'지금은 검색이 안 돼요.')+' 적은 이름 그대로 저장돼요.'); });
+  }
+  function placeItem(x,mark){
+    var b=document.createElement('button'); b.type='button'; b.className='pl-item'; b.dataset.x=+x.x||0; b.dataset.y=+x.y||0; mark(b,x);
+    var n=document.createElement('b'); n.textContent=str(x.name,40);
+    var a=document.createElement('span'); a.textContent=str(x.address,80);
+    b.appendChild(n); b.appendChild(a);
+    return b;
+  }
+  function askPlaces(q,box,fresh,mark,fail){
     function say(t){ box.textContent=''; var p=document.createElement('p'); p.className='small'; p.textContent=t; box.appendChild(p); }
     say('찾는 중…');
     fetch('/api/place',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q:q})})
       .then(function(r){ return r.json(); }).catch(function(){ return {ok:false}; })
       .then(function(d){
-        if(no!==form._pq) return;                 // 그사이 다시 검색했거나 글자를 고쳤으면 버린다
-        if(!d||!d.ok||!Array.isArray(d.results)){ say('지금은 검색이 안 돼요. 적은 이름 그대로 저장돼요.'); return; }
-        if(!d.results.length){ say('찾은 곳이 없어요. 적은 이름 그대로 저장돼요.'); return; }
+        if(!fresh()) return;
+        if(!d||!d.ok||!Array.isArray(d.results)){ fail(say,false); return; }
+        if(!d.results.length){ if(one) say('찾은 곳이 없어요. 다른 이름으로 검색해 주세요.'); else fail(say,true); return; }
         box.textContent='';
-        d.results.forEach(function(x){
-          var b=document.createElement('button'); b.type='button'; b.className='pl-item'; b.setAttribute('data-place-pick',str(x.name,40)); b.dataset.x=+x.x||0; b.dataset.y=+x.y||0;
-          var n=document.createElement('b'); n.textContent=str(x.name,40);
-          var a=document.createElement('span'); a.textContent=str(x.address,80);
-          b.appendChild(n); b.appendChild(a); box.appendChild(b);
-        });
+        d.results.forEach(function(x){ box.appendChild(placeItem(x,mark)); });
       });
   }
   function pickPlace(phone,el){
@@ -1991,18 +2051,22 @@
     });
     return found;
   }
-  // 저장한 뒤 예시 집(신림동)에서 가는 실제 대중교통 경로를 한 번 묻는다. 못 찾으면 예시 이동 시간을 그대로 쓴다
+  function askRoute(b){
+    var h=one&&one.home(); if(h){ b.hx=h.x; b.hy=h.y; }
+    return fetch('/api/route',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)})
+      .then(function(r){ return r.json(); }).catch(function(){ return null; });
+  }
+  // 저장한 뒤 예시 집(신림동, 시연에서는 고른 집)에서 가는 실제 대중교통 경로를 한 번 묻는다. 못 찾으면 예시 이동 시간을 그대로 쓴다
   function findRoute(phone,at,d){
     if(!d.place||d.place==='집'||d.place==='학교') return;
-    var ask=fetch('/api/route',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q:d.place,x:+d.px||0,y:+d.py||0,by:toM(d.start)-10,dow:new Date(+d.date.slice(0,4),+d.date.slice(5,7)-1,+d.date.slice(8,10)).getDay()})})
-      .then(function(r){ return r.json(); }).catch(function(){ return null; });
+    var ask=askRoute({q:d.place,x:+d.px||0,y:+d.py||0,by:toM(d.start)-10,dow:new Date(+d.date.slice(0,4),+d.date.slice(5,7)-1,+d.date.slice(8,10)).getDay()});
     if(one) one.routing(true);
-    (ONE?within(ask,7000):ask)
+    (ONE?within(ask,9000):ask)
       .then(function(r){
         var rt=r&&r.ok?cleanRoute(r):null, kept=false;
-        if(!rt&&ONE&&/홍대입구/.test(d.place)&&d.start==='10:00'){ rt=cleanRoute(SAVED_ROUTE); kept=true; }
+        if(!rt&&one&&!one.home()&&/홍대입구/.test(d.place)&&d.start==='10:00'){ rt=cleanRoute(SAVED_ROUTE); kept=true; }
         if(one) setTimeout(function(){ one.routing(false); },0);
-        if(!rt) return;
+        if(!rt){ if(one) toast(phone,'길을 찾지 못해 이동 시간을 45분으로 어림했어요'); return; }
         var list=loadEvents(), hit=list.filter(function(x){ return x.at===at; })[0];
         if(!hit) return;                           // 그사이 지웠으면 그만
         hit.route=rt; store.set(KEY_EVENTS,list);
@@ -2054,6 +2118,7 @@
     if(own) vw.scrollTop+=own.getBoundingClientRect().top-vw.getBoundingClientRect().top-vw.clientHeight/2;
     toast(phone,dayText(d.date,d.repeat)+' '+d.start+' 시간표에 넣었어요'+(made?' · 그날 알림 '+made+'개':''));
     warnIfNoStore(phone);
+    if(one) one.saved();
     findRoute(phone,at,d);
     return true;
   }
@@ -2285,7 +2350,7 @@
     var el=e.target.closest(CLICKABLE);
     if(!el || !phone.contains(el)) return;
 
-    if(el.dataset.one){ one.act(phone,el.dataset.one); return; }
+    if(el.dataset.one){ one.act(phone,el.dataset.one,el); return; }
     if(el.classList.contains('tg')){
       el.classList.toggle('on');
       el.setAttribute('aria-pressed',el.classList.contains('on'));
@@ -2644,7 +2709,7 @@
       p.appendChild(b);
       audio.chime();
       clearTimeout(p._hu);
-      p._hu=setTimeout(function(){ b.remove(); },ONE?(playing?5000:12000):4000);
+      p._hu=setTimeout(function(){ b.remove(); },ONE?60000:4000);
     }
     function ring(ev){
       resumeAfter=playing; pause();
@@ -2737,9 +2802,14 @@
       },
       decorate:decorate,
       phone:function(){ return homePhone; },
-      left:function(){ return all().filter(function(e){ return e.min>t; }); },   // 남은 알림
-      press:function(id,v){ var el=$(id); if(v!=null){ el.value=v; el.dispatchEvent(new Event('input')); }else el.click(); },
-      playing:function(){ return playing; },
+      all:all,
+      // 고른 알림 하나의 시각으로 바로 옮기고 그 알림을 띄운다
+      fire:function(ev){
+        activate(); pause(); t=ev.min;
+        var old=homePhone.querySelector('.hu'); if(old) old.remove();
+        refresh();
+        if(ev.kc==='wake') ring(ev); else banner(ev);
+      },
       // 알람 화면을 떠나면(끄기·5분 뒤) 시계를 다시 돌린다
       afterRender:function(phone){
         decorate(phone);
@@ -2762,15 +2832,14 @@
 
   // ── 발표 시연(?demo): 홈 화면 → 처음 설정 → 일정 → 홈 화면에서 위젯과 알림 ──
   if(ONE) one=(function(){
-    var P=sim.phone(), set=false, saved=false, live=false, routing=false, asked=0, moving=false, topId='home';
+    var P=sim.phone(), set=false, saved=false, routing=false, asked=0, moving=false, topId='home', cur=null, shown=0, drawn='';
     var PERM=[['알림을 보내도록',['허용','허용 안함']],['캘린더에 액세스하도록',['허용','허용 안함']],['이 기기의 위치 정보에 액세스하도록',['앱 사용 중에만 허용','이번만 허용','허용 안함']]];
+    // 검색해서 고른 집과 학교. 이 화면에만 두고 저장하지 않는다 (x 가 0 이면 예시)
+    var PIN={home:{k:'집',ph:'집 주소나 가까운 역',ex:'관악구 신림동'},school:{k:'학교',ph:'학교 이름',ex:'서초구 서초동'}}, pins={}, commute=null;
     function $(id){ return document.getElementById(id); }
     function txt(id,v){ var e=$(id); if(e.textContent!==v) e.textContent=v; }
     function go(id){ goTab(P,id); }
     function sat(){ var d=cal.add(cal.mon,5); return cal.iso(d<cal.today?cal.add(d,7):d); }
-
-    // 날짜와 시각은 미리 채워 두고, 제목과 장소만 직접 적는다
-    store.set(KEY_DRAFT,{date:sat(),start:'10:00',end:'12:00',repeat:'한 번',place:''});
 
     function perm(i){
       var old=P.querySelector('.sysd'); if(old) old.remove();
@@ -2786,6 +2855,51 @@
       });
       P.appendChild(w); w.querySelector('button').focus({preventScroll:true});
     }
+
+    // 집·학교 칸: 고르기 전에는 검색칸, 고른 뒤에는 이름과 주소
+    function drawPin(id){
+      var c=P.querySelector('[data-pin="'+id+'"]'), p=pins[id], o=PIN[id]; if(!c) return;
+      c.innerHTML=p
+        ?'<div class="pin-row" style="margin-top:0;"><div class="grow"><div class="k"></div><div class="v"></div><div class="small"></div></div><button type="button" class="btn btn-line" data-one="repin">변경</button></div>'
+        :'<div class="k"></div><div class="pl-row"><input class="fv" name="pinq" type="text" maxlength="40" autocomplete="off"><button type="button" class="btn btn-soft" data-one="find">검색</button></div><div data-pin-list role="status"></div>';
+      c.querySelector('.k').textContent=o.k;
+      if(p){ c.querySelector('.v').textContent=p.name; c.querySelector('.small').textContent=p.addr; }
+      else{ var i=c.querySelector('input'); i.placeholder=o.ph; i.setAttribute('aria-label',o.k+' 검색'); }
+      P.querySelector('[data-one="pinned"]').hidden=!(pins.home&&pins.school);
+    }
+    function findPin(c){
+      var q=c.querySelector('input').value.trim(), box=c.querySelector('[data-pin-list]'), o=PIN[c.dataset.pin];
+      if(q.length<2){ toast(P,'두 글자 이상 적어 주세요'); return; }
+      var no=c._pq=(c._pq||0)+1;
+      askPlaces(q,box,function(){ return no===c._pq&&box.isConnected; },function(b){ b.setAttribute('data-one','pinpick'); },function(){
+        // 검색이 안 되면 예시로 이어 갈 수 있게
+        box.textContent='';
+        var p=document.createElement('p'); p.className='small'; p.textContent='지금은 검색이 안 돼요. 예시로 이어 갈 수 있어요.'; box.appendChild(p);
+        box.appendChild(placeItem({name:o.ex,address:'예시'},function(b){ b.setAttribute('data-one','pinpick'); }));
+      });
+    }
+    function pickPin(el){
+      var id=el.closest('[data-pin]').dataset.pin;
+      pins[id]={name:el.querySelector('b').textContent,addr:el.querySelector('span').textContent,x:+el.dataset.x||0,y:+el.dataset.y||0};
+      commute=null; drawPin(id); label(id);
+      if(id==='home'&&!pins.school) P.querySelector('[data-pin="school"] input').focus({preventScroll:true});
+    }
+    // 장소 화면에도 고른 곳이 보이게
+    function label(id){
+      document.getElementById('v-places').content.querySelectorAll('.pin-row').forEach(function(r){
+        if(r.querySelector('.k').textContent!==PIN[id].k) return;
+        r.querySelector('.v').textContent=pins[id].name; r.querySelector('[data-addr]').dataset.addr=pins[id].name;
+      });
+    }
+    // 고른 집에서 학교까지 실제 길을 미리 찾는다 (평일 09:00 수업과 13:00 수업)
+    function askCommute(){
+      if(commute) return commute;
+      if(!pins.home||!pins.home.x||!pins.school||!pins.school.x) return commute=Promise.resolve(null);
+      return commute=Promise.all([540,780].map(function(st){
+        return askRoute({x:pins.school.x,y:pins.school.y,by:st-10,dow:2}).then(function(r){ return r&&r.ok?cleanRoute(r):null; });
+      })).then(function(a){ return a[0]&&a[1]?{540:a[0],780:a[1]}:null; });
+    }
+
     function shot(){ return document.getElementById('one-shot').content.cloneNode(true); }
     function sheet(){
       var w=document.createElement('div'); w.className='sysd';
@@ -2797,72 +2911,80 @@
       box.innerHTML='<div class="shot scan"></div><p class="label" style="text-align:center;font-size:14px;">시간표를 읽는 중…</p>';
       box.firstChild.appendChild(shot());
       setTimeout(function(){
-        if(topId!=='on2'||!box.isConnected) return;
+        if(topId!=='on3'||!box.isConnected) return;
         box.innerHTML='<div class="label" style="font-size:13.5px;">읽은 수업 3개 <span style="font-weight:500;color:#5B6472;">· 예시 시간표</span></div><div class="cls" style="background:#fff;">'+
           [['자료구조','월·수 09:00'],['선형대수','월 11:00'],['운영체제','화·목 13:00']].map(function(c){ return '<div class="cls-row" style="padding:11px 12px;"><div class="bul"></div><div class="n" style="font-size:15px;">'+c[0]+'</div><div class="w" style="font-size:13.5px;">'+c[1]+'</div></div>'; }).join('')+'</div>';
         P.querySelector('[data-one="finish"]').hidden=false;
       },1400);
     }
+    function finish(el){
+      el.disabled=true; el.textContent='학교 가는 길을 찾는 중…';
+      within(askCommute(),9000).then(function(r){
+        if(topId!=='on3') return;
+        if(r) cal.setSchool(r);
+        set=true; go('schedule'); sim.refreshDays();
+        toast(P,r?'학교 가는 길을 찾았어요 · 이동 '+r[540].min+'분 · 홈 화면에 위젯도 넣었어요':'학교 길은 예시 시간(43분)으로 넣었어요 · 홈 화면에 위젯도 넣었어요');
+      });
+    }
 
-    // 약속을 안 넣고 건너뛰었을 때 같은 약속을 넣어 준다
+    // 약속을 안 넣고 건너뛰었을 때 예시 약속을 넣어 준다
     function ensure(){
       set=true;
       if(!saved) saved=commit(P,{title:'조별 과제',date:sat(),start:'10:00',end:'12:00',repeat:'한 번',place:'홍대입구역',memo:''});
     }
-    function fade(a,b,then){
-      var f=$('dv-fade'); f.querySelector('b').textContent=a; f.querySelector('span').textContent=b;
-      moving=true; f.classList.add('show'); ui();
-      setTimeout(then,450);
-      setTimeout(function(){ f.classList.remove('show'); moving=false; ui(); },1500);
-    }
-    function dayName(){ return DOW[sim.day().date.getDay()]+'요일'; }
-    function morning(skipWake){
-      fade(dayName()+' 아침',cal.full(sim.day().date),function(){
-        live=true; sim.press('sim-reset');
-        var g=skipWake&&sim.left().filter(function(e){ return e.kc==='go'; })[0];
-        if(g) sim.press('sim-range',g.min-5);
-        ui();
-      });
-    }
-    function next(){
-      if(moving||routing||!saved) return;
-      if(!live){ if(topId!=='home') go('home'); else morning(); return; }
-      if(topId==='ring'){ P.querySelector('.ring-off').click(); return; }
-      if(!sim.left().length){ location.reload(); return; }
+    // 고른 알림 시각으로 바로 이동한다. 날이 바뀌면 날짜를 잠깐 보여 준다
+    function jumpTo(ev){
+      if(moving||routing) return;
+      audio.unlock();
+      if(topId==='ring') P.querySelector('.ring-off').click();
       if(topId!=='home') go('home');
-      sim.press('sim-next'); ui();
+      var day=sim.day().date.getTime();
+      function fire(){ cur=ev; shown=day; sim.fire(ev); ui(); }
+      if(shown===day){ fire(); return; }
+      var f=$('dv-fade'); f.querySelector('b').textContent=cal.full(sim.day().date); f.querySelector('span').textContent=ev.time;
+      moving=true; f.classList.add('show'); ui();
+      setTimeout(function(){ moving=false; f.classList.remove('show'); fire(); },1100);
     }
+    function list(){ return saved&&!routing&&cal.ownEvents(sim.day().date).length?sim.all():[]; }
+    function nextEv(){ var l=list(), i=l.indexOf(cur); return l[i+1]; }
+
     function step(){
-      if(live) return topId==='ring'||sim.left().some(function(e){ return e.kc==='wake'; })?5:6;
-      if(saved) return 5;
-      if(topId==='on1') return 2;
-      if(topId==='on2') return 3;
-      return set?4:1;
+      if(saved) return 6;
+      if(/^on\d$/.test(topId)) return +topId.slice(2)+1;
+      return set?5:1;
     }
     // 왼쪽 단계를 누르면 그 단계로 건너뛴다 (막혔을 때)
     function jump(n){
-      if(moving) return;
+      if(moving||routing) return;
       audio.unlock();
       if(n===1){ location.reload(); return; }
-      if(n<4){ if(!set&&!saved) go('on'+(n-1)); return; }   // 설정을 마친 뒤에는 [처음부터]로 돌아간다
-      if(n===4){ if(!live){ set=true; go('schedule'); } return; }
+      if(n<5){ if(!set&&!saved) go('on'+(n-1)); return; }   // 설정을 마친 뒤에는 [처음부터]로 돌아간다
       if(topId==='ring') P.querySelector('.ring-off').click();
+      if(n===5){ set=true; go('schedule'); return; }
       ensure(); go('home');
-      (function wait(){ if(routing) setTimeout(wait,150); else morning(n===6); })();
     }
     function ui(){
-      var n=step(), m=$('one-main'), l=live?sim.left():[], lab, off=false;
+      var n=step(), l=list(), hint;
       document.querySelectorAll('.one-steps button').forEach(function(b){
-        var k=+b.dataset.step, c=k<n?'done':k===n?'on':'';
-        if(b.className===c) return;
-        b.className=c;
+        var k=+b.dataset.step; b.className=k<n?'done':k===n?'on':'';
         if(k===n) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current');
       });
-      if(live) lab=topId==='ring'?'알람 끄기':l.length?'다음 알림 ▶':'처음부터 다시';
-      else if(saved){ lab=routing?'가는 길을 찾는 중…':topId==='home'?dayName()+' 아침으로 ▶':'홈 화면으로'; off=routing; }
-      else{ off=true; lab=['핸드폰에서 길메이트를 눌러 주세요','권한을 허용해 주세요','시간표 사진을 골라 주세요','일정 등록을 눌러 주세요'][n-1]; }
-      txt('one-main',lab); m.disabled=off||moving;
-      $('one-auto').hidden=!live||!l.length; txt('one-auto',sim.playing()?'멈춤':'자동 재생');
+      if(n<6) hint=['핸드폰에서 길메이트를 눌러 주세요','권한을 허용해 주세요','집과 학교를 검색해 주세요','시간표 사진을 골라 주세요',topId==='new'?'약속을 적고 저장을 눌러 주세요':'일정 등록을 눌러 주세요'][n-1];
+      else hint=routing?'가는 길을 찾는 중…':l.length?cal.full(sim.day().date)+' 알림 · 시각을 눌러 주세요':'오늘부터 14일 안의 약속을 넣으면 알림 시각이 나와요';
+      txt('one-hint',hint);
+      var key=l.map(function(e){ return e.time+e.title; }).join('|')+'#'+l.indexOf(cur);
+      if(key!==drawn){
+        drawn=key;
+        var box=$('one-times'); box.textContent='';
+        l.forEach(function(e){
+          var b=document.createElement('button'), t=document.createElement('b'), s=document.createElement('span');
+          b.type='button'; t.textContent=e.time; s.textContent=e.title; b.appendChild(t); b.appendChild(s);
+          if(e===cur){ b.className='on'; b.setAttribute('aria-current','time'); }
+          b.addEventListener('click',function(){ jumpTo(e); });
+          box.appendChild(b);
+        });
+        var on=box.querySelector('.on'); if(on) on.scrollIntoView({block:'nearest'});
+      }
       txt('one-sound',audio.isOn()?'소리 켜짐':'소리 꺼짐');
     }
     function fit(){
@@ -2871,34 +2993,38 @@
       document.querySelector('.one-side').style.zoom=small?1:Math.max(.7,Math.min(1.2,z));
     }
 
-    $('one-main').addEventListener('click',function(){ audio.unlock(); next(); });
-    $('one-auto').addEventListener('click',function(){ if(topId!=='home'&&topId!=='ring') go('home'); sim.press('sim-play'); ui(); });
     $('one-sound').addEventListener('click',function(){ audio.setOn(!audio.isOn()); ui(); });
     $('one-reset').addEventListener('click',function(){ location.reload(); });
     $('dv-nav').addEventListener('click',function(){ if(!moving&&topId!=='home'&&topId!=='ring') go('home'); });
     document.querySelectorAll('.one-steps button').forEach(function(b){ b.addEventListener('click',function(){ jump(+b.dataset.step); }); });
-    // 오른쪽 화살표: 다음 (입력칸에서는 쓰지 않는다)
+    // 오른쪽 화살표: 다음 알림 시각으로 (입력칸에서는 쓰지 않는다)
     document.addEventListener('keydown',function(e){
-      if(e.key!=='ArrowRight'||(e.target.closest&&e.target.closest('input,select,textarea'))) return;
-      e.preventDefault(); if(!$('one-main').disabled) next();
+      if(e.target.closest&&e.target.closest('input,select,textarea')){
+        if(e.key==='Enter'&&!e.isComposing&&e.target.name==='pinq'){ e.preventDefault(); findPin(e.target.closest('[data-pin]')); }
+        return;
+      }
+      var ev=e.key==='ArrowRight'&&nextEv();
+      if(ev){ e.preventDefault(); jumpTo(ev); }
     });
     addEventListener('resize',fit); fit();
 
     return {
-      tick:ui,
+      home:function(){ return pins.home&&pins.home.x?pins.home:null; },
       routing:function(v){ routing=v; if(v) saved=true; ui(); },
+      saved:function(){ saved=true; cur=null; shown=0; ui(); },
       clock:function(hm,day){
-        txt('dv-time',hm); txt('one-time',hm); txt('one-date',day);
+        txt('dv-time',hm);
         var h=P.querySelector('.hc'); if(h){ h.firstChild.textContent=hm; h.lastChild.textContent=day; }
       },
       rendered:function(phone,id){
         topId=id; phone.dataset.top=id;
         $('device').toggleAttribute('data-dark',id==='ring');
+        if(id==='on2'){ drawPin('home'); drawPin('school'); }
         if(id==='new'){ var f=phone.querySelector('[data-form="new"]'), v=phone.querySelector('.view'); v.scrollTop=f.offsetTop-v.offsetTop-8; }
         var w=phone.querySelector('.widget'); if(w) w.style.display=set?'':'none';   // 설정을 마쳐야 위젯이 생긴다
         ui();
       },
-      act:function(phone,a){
+      act:function(phone,a,el){
         if(a==='open') go(set?'schedule':'on1');
         else if(a==='start') perm(0);
         else if(a==='allow'||a==='deny'){
@@ -2906,10 +3032,14 @@
           r.classList.toggle('ok',y); r.querySelector('em').textContent=y?'✓ 허용됨':'허용 안 함';
           perm(asked+1);
         }
+        else if(a==='find') findPin(el.closest('[data-pin]'));
+        else if(a==='pinpick') pickPin(el);
+        else if(a==='repin'){ var id=el.closest('[data-pin]').dataset.pin; delete pins[id]; drawPin(id); P.querySelector('[data-pin="'+id+'"] input').focus({preventScroll:true}); }
+        else if(a==='pinned'){ askCommute(); go('on3'); }
         else if(a==='pick') sheet();
         else if(a==='photo') read();
         else if(a==='other') toast(phone,'시간표 사진을 골라 주세요');
-        else if(a==='finish'){ set=true; go('schedule'); toast(phone,'이동 계획과 알림을 만들었어요 · 홈 화면에 위젯도 넣었어요'); }
+        else if(a==='finish') finish(el);
       }
     };
   })();
@@ -2931,7 +3061,6 @@
     if(cal.stale()){ location.reload(); return; }
     document.querySelectorAll('.phone').forEach(sim.decorate);
   },1000);
-  if(one) setInterval(one.tick,300);               // 자동 재생 중 단계 표시
 })();
 </script>
 </body>
