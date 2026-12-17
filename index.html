@@ -506,7 +506,7 @@
   }
   .toast.show{opacity:1;transform:translate(-50%,0);}
 
-  /* ── 발표 시연: 핸드폰 한 대 (주소 뒤 ?demo) ── */
+  /* ── 발표 시연: 핸드폰 한 대 (기본 주소) ── */
   .one-stage{display:none;}
   .one body{padding:0;background:#E6EAF1;overflow:hidden;}
   .one .wrap{display:none;}
@@ -695,7 +695,7 @@
 
 </div>
 
-<!-- 발표 시연: 주소 뒤에 ?demo 를 붙이면 이 무대(핸드폰 한 대)만 보인다. 새로 고치면 처음부터 -->
+<!-- 발표 시연: 기본 주소로 열면 이 무대(핸드폰 한 대)만 보인다. 소개 페이지는 주소 뒤에 ?intro. 새로 고치면 처음부터 -->
 <main class="one-stage">
   <section class="one-side" aria-label="시연 조작">
     <h2>길메이트 시연</h2>
@@ -1631,8 +1631,8 @@
 
 <script>
 (function(){
-  // 발표 시연(?demo): 홈 화면 폰 한 대만 남겨 무대로 옮긴다. ?demo=5 는 예전처럼 폰 5대
-  var ONE=/[?&]demo(=(?!5)|&|$)/.test(location.search), one=null;
+  // 기본 주소는 발표 시연: 홈 화면 폰 한 대만 남겨 무대로 옮긴다. ?intro 는 폰 5대 소개 페이지, ?demo=5 는 예전 폰 5대 시연
+  var ONE=!/[?&](intro(=|&|$)|demo=5)/.test(location.search), one=null;
   if(ONE){
     document.documentElement.classList.add('one');
     document.getElementById('one-slot').appendChild(document.querySelector('.phone[data-start="home"]'));
